@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompleteWriterPro – Tutorial</title>
+<style>
+  :root {
+    --bg: #14171b; --panel: #1b1f25; --panel2: #222730; --line: #2b303a;
+    --text: #e2e6ed; --muted: #8f97a8; --accent: #6ba4ff; --accent2: #c9a85c; --ok: #5cc896;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr); max-width: 1180px; margin: 0 auto; }
+  nav {
+    position: sticky; top: 0; align-self: start; height: 100vh; overflow-y: auto;
+    padding: 28px 18px 28px 24px; border-right: 1px solid var(--line);
+  }
+  nav .brand { font-weight: 700; font-size: 17px; margin-bottom: 4px; }
+  nav .sub { color: var(--muted); font-size: 13px; margin-bottom: 18px; }
+  nav a { display: block; padding: 5px 8px; border-radius: 6px; color: var(--muted); font-size: 14px; }
+  nav a:hover { background: var(--panel); color: var(--text); text-decoration: none; }
+  main { padding: 36px 40px 80px; max-width: 860px; }
+  h1 { font-size: 34px; margin: 0 0 6px; letter-spacing: -0.5px; }
+  .lead { color: var(--muted); font-size: 18px; margin: 0 0 28px; }
+  h2 {
+    font-size: 25px; margin: 56px 0 10px; padding-top: 12px; border-top: 1px solid var(--line);
+    letter-spacing: -0.3px;
+  }
+  h3 { font-size: 18px; margin: 28px 0 6px; color: var(--accent2); }
+  p { margin: 10px 0; }
+  ul, ol { padding-left: 22px; }
+  li { margin: 5px 0; }
+  kbd {
+    background: var(--panel2); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px;
+    padding: 1px 7px; font: 13px ui-monospace, Consolas, monospace; white-space: nowrap;
+  }
+  code { background: var(--panel2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px;
+         font: 14px ui-monospace, Consolas, monospace; }
+  pre { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; overflow-x: auto; }
+  pre code { background: none; border: none; padding: 0; }
+  .btn { background: var(--panel2); border: 1px solid #3a4150; border-radius: 6px; padding: 1px 9px; font-size: 14px; white-space: nowrap; }
+  .menu { color: var(--accent); font-weight: 600; }
+  .box { border-radius: 10px; padding: 12px 16px; margin: 18px 0; border: 1px solid var(--line); background: var(--panel); }
+  .box.tip { border-left: 4px solid var(--ok); }
+  .box.note { border-left: 4px solid var(--accent2); }
+  .box b.t { display: block; margin-bottom: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 14px 0; font-size: 15px; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .5px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; margin: 18px 0; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .card b { display: block; margin-bottom: 4px; }
+  .card span { color: var(--muted); font-size: 14px; }
+  footer { margin-top: 60px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); padding-top: 16px; }
+  @media (max-width: 860px) {
+    .layout { display: block; }
+    nav { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); }
+    main { padding: 24px 18px 60px; }
+  }
+</style>
+</head>
+<body>
+<div class="layout">
+
+<nav>
+  <div class="brand">CompleteWriterPro</div>
+  <div class="sub">Tutorial</div>
+  <a href="#oversikt">Vad är det här?</a>
+  <a href="#komma-igang">Komma igång</a>
+  <a href="#gransnittet">Gränssnittet</a>
+  <a href="#text">Textdokument</a>
+  <a href="#tavla">Anslagstavlan</a>
+  <a href="#tidslinje">Tidslinje</a>
+  <a href="#pdf">PDF-läsaren</a>
+  <a href="#fokus">Fokus och lugn</a>
+  <a href="#taggar">Taggar</a>
+  <a href="#inkorg">Inkorgen</a>
+  <a href="#formler">Formler (LaTeX)</a>
+  <a href="#organisera">Organisera projektet</a>
+  <a href="#spara">Spara och återställa</a>
+  <a href="#export">Exportera</a>
+  <a href="#genvagar">Kortkommandon</a>
+  <a href="#tips">Tips och felsökning</a>
+</nav>
+
+<main>
+
+<h1>CompleteWriterPro</h1>
+<p class="lead">Ett skriv- och researchprogram där text, anslagstavlor och PDF:er bor i samma projekt och binds ihop med taggar.</p>
+
+<h2 id="oversikt">Vad är det här?</h2>
+<p>CompleteWriterPro är gjort för dig som skriver, läser och tänker i många källor samtidigt – uppsatser, böcker, studier, research. Ett projekt innehåller fyra sorters saker som alla kan taggas och hittas igen på ett ställe:</p>
+<div class="grid">
+  <div class="card"><b>Textdokument</b><span>En ordbehandlare med rubriker, formatering, bilder och formler.</span></div>
+  <div class="card"><b>Anslagstavlor</b><span>Fria ytor med lappar, bilder, grupper, trådar och handritat.</span></div>
+  <div class="card"><b>PDF-dokument</b><span>Läs, markera och tagga text direkt i PDF:er, även mycket långa.</span></div>
+  <div class="card"><b>Inkorgen</b><span>En chattlik plats för lösa idéer som du sorterar senare.</span></div>
+</div>
+<p>Det som knyter ihop allt är <b>taggar</b>: du taggar en mening i en text, ett stycke i en PDF och en lapp på tavlan med samma tagg – och <b>Taggöversikten</b> samlar sedan alla förekomster, med länkar tillbaka till varje plats.</p>
+
+<h2 id="komma-igang">Komma igång</h2>
+<ol>
+  <li>Starta programmet. Du får ett tomt projekt med en textflik (<i>Kapitel 1</i>) och en anslagstavla (<i>Tavla 1</i>).</li>
+  <li>Skriv i textfliken. Lägg till fler flikar med <span class="btn">+ Ny textflik</span>, <span class="btn">+ Ny tavla</span> eller <span class="btn">+ Ny PDF-flik</span> uppe till höger.</li>
+  <li>Spara med <kbd>Ctrl</kbd>+<kbd>S</kbd>. Hela projektet sparas i <b>en enda fil</b> med ändelsen <code>.cwproj</code> – text, tavlor, bilder och PDF:er ingår.</li>
+  <li>Nästa gång: dubbelklicka på <code>.cwproj</code>-filen i Utforskaren, eller använd <span class="menu">Arkiv → Öppna projekt…</span> (<kbd>Ctrl</kbd>+<kbd>O</kbd>).</li>
+</ol>
+<div class="box note"><b class="t">Dubbelklick på projektfilen</b>
+Första gången väljer du i Windows <i>Öppna med → Välj en annan app</i>, pekar på programmet och bockar i “Använd alltid”. Efter det öppnar ett dubbelklick projektet direkt. Är programmet redan igång öppnas projektet i det fönstret i stället för i ett nytt.</div>
+
+<h2 id="gransnittet">Gränssnittet</h2>
+<ul>
+  <li><b>Projektträdet</b> (till vänster) visar allt i projektet: <i>Textdokument</i>, <i>Anslagstavlor</i>, <i>PDF-dokument</i>, <i>Taggöversikt</i> och dina egna kategorier. Rubriker i textdokument visas som undernivåer, och ett klick hoppar dit.</li>
+  <li><b>Flikarna</b> i mitten är dina öppna dokument. Nya flikar hamnar längst till höger, och du kan dra dem för att byta ordning. Är det många flikar rullar du raden med <b>mushjulet</b> eller drar en flik mot kanten.</li>
+  <li><b>Sökfältet</b> högst upp söker i alla textflikar, tavlor, bilder och taggar samtidigt (<kbd>Ctrl</kbd>+<kbd>F</kbd>).</li>
+  <li><b>Inkorgen</b> öppnas till höger med knappen <span class="btn">Inkorg</span> eller <kbd>Ctrl</kbd>+<kbd>Skift</kbd>+<kbd>I</kbd>. Du gör den bredare eller smalare genom att dra i skiljelinjen mellan den och flikarna.</li>
+  <li><span class="btn">Fokusläge</span> (<kbd>F11</kbd> eller <kbd>Ctrl</kbd>+<kbd>\</kbd>) döljer allt utom själva arbetsytan. Menyn <span class="menu">Visa</span> samlar fokusläge och två lugna lägen – se <a href="#fokus">Fokus och lugn</a>.</li>
+  <li><kbd>Ctrl</kbd>+<kbd>Tab</kbd> och <kbd>Ctrl</kbd>+<kbd>Skift</kbd>+<kbd>Tab</kbd> byter flik, också när flikfältet är dolt.</li>
+</ul>
+<div class="box note"><b class="t">Kryss på en flik tar inte bort något</b>
+Kryssar du en flik <i>stängs</i> den bara – innehållet finns kvar i projektträdet, där du öppnar den igen med ett klick. Permanent borttagning sker bara i trädet (se <a href="#organisera">Organisera projektet</a>).</div>
+
+<h2 id="text">Textdokument</h2>
+<h3>Skriva och formatera</h3>
+<p>Verktygsfältet har typsnitt, storlek, <b>F</b> (fetstil), <i>K</i> (kursiv), <u>U</u> (understruken) och styckeformat. Använd styckeformaten för rubriker – då dyker de upp i projektträdet och du kan navigera i långa texter. Under <span class="menu">Redigera</span> finns bland annat stavningskontroll (svenska) och <i>Ordmål för aktiv text…</i>. Sök och ersätt öppnar du med <kbd>Ctrl</kbd>+<kbd>H</kbd>.</p>
+<p>Två visningsval uppe till höger: <b>Mörkt papper</b> växlar mellan mörkt och ljust papper, och <b>Läslinje</b> centrerar texten i en behaglig kolumnbredd.</p>
+
+<h3>Klistra in utan krångel</h3>
+<p>Text du kopierar utifrån – Wikipedia, webbsidor, Word – klistras alltid in som <b>ren text</b>, utan vit bakgrund och konstiga typsnitt. Kopierar du inifrån programmet behålls formateringen.</p>
+
+<h3>Bilder</h3>
+<p>Klistra in bilder med <kbd>Ctrl</kbd>+<kbd>V</kbd> eller dra in bildfiler (PNG, JPG, GIF, WebP, TIFF och även <b>SVG</b>). Bilderna behåller full upplösning. Högerklicka på en bild för att ändra storlek, återställa originalstorlek eller anpassa den till textbredden.</p>
+
+<h3>Tagga text</h3>
+<ol>
+  <li>Markera ord eller meningar.</li>
+  <li>Klicka <span class="btn">Tagga markering</span> (eller högerklicka → <i>Tagga markering…</i>) och skriv taggar separerade med kommatecken.</li>
+  <li>Texten markeras med färg. Klicka på den för att hoppa till taggens översikt. <span class="btn">Rensa tagg</span> tar bort taggar från markeringen.</li>
+</ol>
+
+<h3>Skicka text vidare</h3>
+<p>Markera text och välj <i>Skicka markering till anslagstavla</i> i högerklicksmenyn. Då blir det en lapp med taggar och en länk tillbaka till stället i texten du hämtade den från. Programmet minns vilken tavla du skickade till senast och har den förvald nästa gång, så du slipper leta i listan.</p>
+
+<h2 id="tavla">Anslagstavlan</h2>
+<p>Tavlan är en gränslös yta för tankar, källor och samband.</p>
+
+<h3>Lappar, bilder och grupper</h3>
+<ul>
+  <li><b>Ny lapp:</b> <span class="btn">+ Ny textlapp</span>, eller högerklicka på tavlan → <i>Ny textlapp här</i>. Lappen går direkt i skrivläge, så det du skriver ersätter standardtexten. Dubbelklicka på en lapp för att redigera den senare.</li>
+  <li><b>Färger:</b> välj lappfärg innan du skapar lappen. Det finns också en valfri färg.</li>
+  <li><b>Ändra storlek:</b> markera en lapp eller bild och dra i handtaget nere i hörnet. Det gäller även formel- och textkort, och de skalas skarpt.</li>
+  <li><b>Text utan lapp:</b> högerklicka på tavlan → <i>Ny text här…</i>. Du får samma dialog som för formler, med <i>Bakgrund</i> (genomskinlig, vit, ljusgul, mörkgrå, svart eller egen färg) och <i>Textfärg</i>. Högerklicka på kortet → <i>Redigera text…</i> för att ändra det senare, och dra i hörnhandtaget för att skala det.</li>
+  <li><b>Bilder:</b> klistra in eller dra in bildfiler, även SVG. Har du många stora bilder kan du högerklicka → <i>Minska upplösning</i> (en bild eller alla) så att tavlan går smidigt.</li>
+  <li><b>Grupper:</b> <span class="btn">+ Ny ram</span> skapar en namngiven ram. Dra en ram så följer lapparna i den med. Högerklicka på ramen för att byta rubrik, färg, storlek eller skapa en lapp inuti den. Dubbelklick på rubriken byter namn.</li>
+</ul>
+
+<h3>Trådar</h3>
+<p><b>Dra med höger musknapp från en lapp (eller bild, ram eller tidslinjens tick) till en annan</b> för att knyta ihop dem med en tråd. Ett vanligt högerklick – utan att dra – öppnar i stället menyn. Vill du klippa av trådar håller du <kbd>Ctrl</kbd> och drar med höger musknapp över dem.</p>
+
+<h3>Länka mellan lappar</h3>
+<p>Förutom trådar kan en <i>textstump</i> i en lapp länkas till en annan lapp, som en hyperlänk på tavlan.</p>
+<ol>
+  <li>Dubbelklicka i en lapp och markera orden som ska bli länken. Det är viktigt att markeringen finns kvar när du högerklickar, så högerklicka <i>på själva texten</i> i lappen.</li>
+  <li>Välj <i>Länka markerad text till lapp…</i> och klicka sedan på lappen som är målet (<kbd>Esc</kbd> avbryter).</li>
+  <li>Länkad text är understruken. <b>Klicka på den</b> så hoppar vyn till målet. Dubbelklick redigerar texten som vanligt.</li>
+  <li>På målet finns en liten markör som visar var länken kommer ifrån. Högerklicka på lappen för <i>Gå till länk</i>, <i>Gå tillbaka till…</i> och <i>Ta bort länk</i>.</li>
+</ol>
+<p>Länkar finns bara mellan lappar på tavlor. De följer med när du sparar, och tas bort om målet tas bort (och kommer tillbaka om du ångrar).</p>
+
+<h3>Rita</h3>
+<p>I verktygsraden väljer du <i>Markera</i>, <i>Penna</i>, <i>Linje</i>, <i>Pil</i>, <i>Rektangel</i>, <i>Ellips</i> eller <i>Sudd</i>, samt färg och tjocklek. Allt är vektorbaserat, så det är skarpt vid alla zoomnivåer, och varje streck går att ångra.</p>
+
+<h3>Djup – fram och bak</h3>
+<p>Staplas lappar ovanpå varandra (och tidslinjer, som ligger i samma lager) bestämmer du vilken som ligger överst: högerklicka → <i>Ordna (djup)</i> → <i>Flytta fram</i>, <i>Flytta bak</i>, <i>Flytta överst</i> eller <i>Flytta underst</i>. Det går också med <kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd> (ett steg) och <kbd>Alt</kbd>+<kbd>Skift</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd> (hela vägen). Ramar ligger alltid under trådar, och trådar och ritningar under lappar och bilder.</p>
+
+<h3>Navigera och ordna</h3>
+<ul>
+  <li><b>Zooma</b> med mushjulet. <b>Panorera</b> genom att dra med mittenknappen, eller håll <kbd>Mellanslag</kbd> och dra. <kbd>Ctrl</kbd>+hjul rullar uppåt/neråt och <kbd>Skift</kbd>+hjul i sidled.</li>
+  <li><span class="btn">Anpassa vy</span> visar alla kort, <span class="btn">100 %</span> återställer zoomen.</li>
+  <li><b>Snappa till rutnät</b> och <span class="btn">Justera</span> hjälper dig att linjera markerade kort.</li>
+  <li><kbd>Ctrl</kbd>+<kbd>Z</kbd> ångrar och <kbd>Ctrl</kbd>+<kbd>Skift</kbd>+<kbd>Z</kbd> gör om, för allt du gör på tavlan.</li>
+  <li><b>Kopiera och klistra in</b> lappar, bilder och ramar (<kbd>Ctrl</kbd>+<kbd>C</kbd> / <kbd>Ctrl</kbd>+<kbd>V</kbd>) – trådarna mellan dem följer med.</li>
+</ul>
+
+<h2 id="tidslinje">Tidslinje</h2>
+<p>En tidslinje är en linje med <b>ticks</b> (streck) på tavlan. Varje tick har en egen <b>textruta</b> (till exempel för ett årtal) och fungerar som en <b>fästpunkt för trådar</b>, så att du kan koppla händelser på en lapp till rätt plats i tiden.</p>
+<h3>Skapa</h3>
+<ol>
+  <li>Klicka <span class="btn">+ Tidslinje</span> i tavlans verktygsrad, eller högerklicka på tavlan → <i>Ny tidslinje här…</i>.</li>
+  <li>Välj <b>antal ticks</b> (1–60), <b>Riktning</b> (vågrät eller lodrät) samt <b>Bakgrund</b> och <b>Textfärg</b> för textrutorna. Valen är desamma som för formler. Varje tick tar 128 px, så 20 ticks ger en lång linje.</li>
+</ol>
+<h3>Skriv på ticks och dra trådar</h3>
+<ul>
+  <li><b>Dubbelklicka</b> på en tick eller dess textruta för att skriva (t.ex. <code>1969</code>). Rutan växer med texten. Tomma rutor visas som en streckad ram när du för musen över tickan eller markerar tidslinjen.</li>
+  <li><b>Trådar:</b> dra med höger musknapp från tickan till en lapp, bild eller ram, eller åt andra hållet. Du kan också starta eller släppa på själva linjen. Då väljs den tick som ligger närmast.</li>
+  <li><b>Flytta en tick:</b> dra den längs linjen. Hela tidslinjen flyttar du genom att dra i linjen. Vill du lägga den framför eller bakom lappar använder du <i>Ordna (djup)</i> (högerklicka) eller <kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd>, som för lappar.</li>
+  <li><b>Ändra längden:</b> markera tidslinjen och dra i pricken i ena änden.</li>
+</ul>
+<h3>Redigera i efterhand</h3>
+<p>Markera tidslinjen och högerklicka var som helst på den, eller högerklicka på linjen eller en tick:</p>
+<table>
+  <tr><th>Val</th><th>Gör</th></tr>
+  <tr><td><i>Redigera tidslinje…</i></td><td>Ändrar antal ticks, riktning, bakgrund och textfärg.</td></tr>
+  <tr><td><i>Redigera text på tickan…</i></td><td>Skriver eller ändrar texten på tickan du klickade på.</td></tr>
+  <tr><td><i>Lägg till tick här</i></td><td>Sätter en ny tick där du klickade. Ticks efter den flyttas ett steg och linjen blir längre.</td></tr>
+  <tr><td><i>Ta bort den här tickan</i></td><td>Tar bort tickan och stänger luckan. Linjen blir kortare.</td></tr>
+  <tr><td><i>Jämna ut avståndet mellan ticks</i></td><td>Ger alla ticks lika stort avstånd.</td></tr>
+  <tr><td><i>Färg på tidslinjen…</i></td><td>Byter färg på linjen och tickarna.</td></tr>
+  <tr><td><i>Ta bort tidslinjen</i></td><td>Tar bort hela tidslinjen och trådarna på den.</td></tr>
+</table>
+<div class="box note"><b class="t">Fler eller färre ticks</b>
+Ökar du antalet och tickarna sitter jämnt, förlängs linjen och avståndet behålls. Sitter de ojämnt fylls de största luckorna. Minskar du antalet tas ticks längst till höger (eller nederst) bort och linjen kortas. Har de ticks som försvinner text eller trådar får du först en fråga. Lapparna som trådarna ledde till finns alltid kvar, och allt går att ångra med <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</div>
+<div class="box tip"><b class="t">Ram runt tidslinjen</b>
+Markera tidslinjen och klicka <span class="btn">+ Ny ram</span> så läggs ramen runt hela tidslinjen, textrutorna inräknade. Drar du ramen följer tidslinjen med. Tidslinjer kan kopieras och klistras in med trådarna kvar.</div>
+
+<h2 id="pdf">PDF-läsaren</h2>
+<p>Öppna en PDF eller e-bok med <span class="btn">Öppna PDF/e-bok</span> (eller <span class="menu">Arkiv → Ny PDF-flik…</span>). PDF:en sparas <i>inuti</i> projektfilen, så du behöver inte bära med dig originalet. Även mycket långa och högupplösta PDF:er går att läsa; sidorna ritas först när du scrollar dit.</p>
+<ul>
+  <li><b>Navigera:</b> scrolla kontinuerligt, använd <span class="btn">◀</span> <span class="btn">▶</span>, hoppa till sida med <kbd>Ctrl</kbd>+<kbd>G</kbd>, eller öppna <span class="btn">Innehåll</span> för PDF:ens innehållsförteckning.</li>
+  <li><b>Zooma:</b> <span class="btn">Zooma in</span>, <span class="btn">Zooma ut</span>, <span class="btn">Anpassa bredd</span>. Fönsterstorleken följs automatiskt tills du zoomar själv.</li>
+  <li><b>Markera och tagga:</b> markera ord direkt i PDF:en och tagga dem precis som i textdokument. Markeringarna ingår i Taggöversikten med länk till rätt sida.</li>
+  <li><b>Läsa upp:</b> se <a href="#pdf-tal">Läsa upp högt</a> nedan.</li>
+  <li><b>Skannade PDF:er:</b> <span class="btn">OCR</span> gör text i skannade sidor sökbar och markerbar. Det kräver att <i>Tesseract</i> är installerat på datorn.</li>
+</ul>
+
+<h3 id="pdf-tal">Läsa upp högt</h3>
+<p>Programmet kan läsa upp PDF-text med talsyntes. Verktygsraden har <span class="btn">Läs upp</span> (som blir <span class="btn">Pausa</span> och <span class="btn">Fortsätt</span>), <span class="btn">■ Stopp</span> och <span class="btn">Röst ▾</span>.</p>
+<ul>
+  <li><b>Var läsningen börjar:</b> vid din markering, annars från sidan du tittar på. Den fortsätter till slutet av dokumentet. Ordet som läses visas med blå markering, och läsningen fortsätter även om du byter flik.</li>
+  <li><b>Röst ▾</b> har <i>Motor</i>, <i>Läs bara markeringen</i>, <i>Hastighet</i>, <i>Språk</i> (svenska eller engelska) och <i>Röst</i>. Valen sparas.</li>
+  <li><b>Röster:</b> programmet använder de röster som finns installerade i Windows (<i>Inställningar → Tid och språk → Tal</i>). Saknas en svensk röst, visas det i menyn.</li>
+</ul>
+<div class="box note"><b class="t">Naturliga röster</b>
+Berättarens “naturliga” röster (t.ex. <i>Ryan (Natural)</i>) är bara tillgängliga för Berättaren och syns inte i programmet. Vill du ha bättre röster än Windows standard, använd Piper (nedan).</div>
+
+<h4 id="piper">Piper – bättre röster, helt offline</h4>
+<p>Piper är en separat talmotor med neurala röster som körs lokalt på datorn. Programmet har stöd för den som ett alternativ till Windows-rösterna.</p>
+<ol>
+  <li>Öppna <span class="btn">Röst ▾</span> → <i>Motor</i> → <i>Hämta Piper och röster…</i> (eller välj <i>Piper</i> direkt, så öppnas samma ruta).</li>
+  <li>Bocka för rösterna du vill ha (svenska NST, engelska Ryan) och tryck <span class="btn">Hämta</span>. Det är enda gången du behöver internet. Allt sparas i mappen <code>.completewriterpro/piper</code> i din hemmapp.</li>
+  <li>Välj <i>Motor</i> → <i>Piper (offline, neurala röster)</i>. Språk (svenska/engelska), röst och hastighet väljs som vanligt i samma meny.</li>
+</ol>
+<ul>
+  <li><b>Fördröjning:</b> Piper skapar ljudet bit för bit. Det kan dröja en stund innan första biten börjar, och nästa bit förbereds medan du lyssnar.</li>
+  <li><b>Markeringen</b> av ordet som läses är en uppskattning från ordens längd, eftersom Piper inte anger exakt när varje ord sägs. Den kan ligga lite före eller efter, särskilt vid långa pauser.</li>
+  <li><b>Byta tillbaka:</b> <i>Motor</i> → <i>Systemets röster</i>.</li>
+  <li>Rösternas licenser varierar, så läs modellkorten om du ska använda dem utanför privat bruk.</li>
+</ul>
+
+<h3>E-böcker (EPUB)</h3>
+<p><span class="btn">Öppna PDF/e-bok</span> öppnar även <code>.epub</code>. Boken delas upp i sidor och visas som en PDF, med bokens egen layout (rubriker, kursiv stil, indrag, färger) så som förlaget formgav den. Innehållsförteckningen följer med. Då fungerar sökning, markering, taggar, text-till-tal och OCR-funktionerna precis som i andra PDF:er.</p>
+<ul>
+  <li>Boken sparas i projektet som en PDF, men fliken behåller bokens namn.</li>
+  <li>Böcker med kopieringsskydd (DRM) går inte att öppna, och programmet säger då till.</li>
+  <li>Sidstorleken är fast, så sidindelningen blir inte exakt som i en läsplatta.</li>
+</ul>
+
+<h2 id="fokus">Fokus och lugn</h2>
+<p>Tre sätt att få en lugnare arbetsyta. De finns i menyn <span class="menu">Visa</span> och kan kombineras.</p>
+<h3>Fokusläge</h3>
+<p>Tryck <kbd>F11</kbd> eller <kbd>Ctrl</kbd>+<kbd>\</kbd> (eller klicka <span class="btn">Fokusläge</span>). Då döljs projektträdet, flikfältet, inkorgen, sökfältet, verktygsraderna, menyraden och statusfältet. Kvar är själva texten, PDF:en eller tavlan.</p>
+<ul>
+  <li><b>Visa verktygen tillfälligt:</b> för musen mot fönstrets överkant. Flikar och verktygsrad kommer fram så länge du är kvar där.</li>
+  <li><b>Knappen:</b> uppe i hörnet ligger <span class="btn">Avsluta fokusläge</span> kvar, så du hittar tillbaka även om du glömmer genvägen.</li>
+  <li><b>Byta flik:</b> <kbd>Ctrl</kbd>+<kbd>Tab</kbd> och <kbd>Ctrl</kbd>+<kbd>Skift</kbd>+<kbd>Tab</kbd>.</li>
+  <li>Menyradens genvägar (till exempel <kbd>Ctrl</kbd>+<kbd>S</kbd>) fungerar fortfarande. När du avslutar kommer inkorgen och trädet tillbaka som de var.</li>
+</ul>
+<h3>Lugnt gränssnitt</h3>
+<p><span class="menu">Visa → Lugnt gränssnitt</span> tonar bort verktygsraderna när du inte rör musen. De kommer tillbaka när du för musen upp mot dem, klickar i dem eller byter flik. Raderna ligger kvar på sin plats, så ingenting hoppar. Meddelanden i statusfältet försvinner också snabbare (efter högst 2,5 sekunder).</p>
+<h3>Skrivro i textdokument</h3>
+<p><span class="menu">Visa → Skrivro i textdokument</span> dämpar alla stycken utom det du skriver i, och håller raden du skriver på nära mitten av fönstret (som en skrivmaskin). Rullningen följer bara när du skriver eller flyttar markören med tangenterna, inte när du klickar med musen. Inställningarna sparas till nästa gång. Nära slutet av en text går det inte att centrera raden, eftersom det inte finns mer text att rulla fram.</p>
+
+<h2 id="taggar">Taggar</h2>
+<h3>Taggöversikten</h3>
+<p>Öppna <i>Taggöversikt</i> i projektträdet. Välj en tagg i listan så ser du alla förekomster – utdrag ur texter, lappar från tavlorna, PDF-markeringar och taggade inkorgsinlägg – var och en med en länk som tar dig tillbaka till platsen. Med <i>Källa</i> filtrerar du på typ. <span class="btn">Anteckning om taggen…</span> låter dig skriva en definition som visas överst.</p>
+
+<h3>Skapa taggar i förväg</h3>
+<p>I fältet <b>Skapa tagg i förväg</b> skriver du ett eller flera namn (komma emellan) och klickar <span class="btn">Skapa tagg</span>. Taggen finns då i alla taggdialoger och i översikten, även innan du har använt den. Du kan också högerklicka på markerad text i inkorgen och välja <i>Skapa tagg…</i>.</p>
+
+<h3>Hantera taggar</h3>
+<p><span class="btn">Hantera taggar…</span> visar alla taggar med antal per källa. Du kan byta namn (och slå ihop två taggar genom att välja ett befintligt namn) eller ta bort en tagg överallt. Texten påverkas aldrig.</p>
+
+<h2 id="inkorg">Inkorgen</h2>
+<p>Inkorgen är till för tillfälliga idéer, observationer, citat och frågor – saker du vill få ned <i>nu</i> och sortera <i>sen</i>. Den ser ut som en chatt.</p>
+<ol>
+  <li>Öppna den med <span class="btn">Inkorg</span> eller <kbd>Ctrl</kbd>+<kbd>Skift</kbd>+<kbd>I</kbd>.</li>
+  <li>Skriv i rutan längst ned och tryck <kbd>Enter</kbd>. <kbd>Skift</kbd>+<kbd>Enter</kbd> ger ny rad.</li>
+  <li>Klistra in text (blir ren text) eller bilder med <kbd>Ctrl</kbd>+<kbd>V</kbd>. Bilder visas som en liten förhandsbild som skickas med nästa inlägg.</li>
+  <li>Skriv <code>#tagg</code> i texten så blir det en tagg på inlägget.</li>
+</ol>
+<h3>Sortera senare</h3>
+<p>Högerklicka på ett inlägg, eller på text du har markerat i det:</p>
+<ul>
+  <li><b>Skicka till anslagstavla</b> eller <b>textdokument</b> – du väljer mål i en liten meny, med genvägar för att skapa ett nytt. Är något markerat skickas bara det, annars hela inlägget (med eventuell bild).</li>
+  <li><b>Skapa tagg</b> av markerad text, eller <b>Tagga inlägget…</b>.</li>
+  <li><b>Ta bort inlägget</b> – <span class="btn">Ångra</span> i inkorgens topp tar tillbaka det.</li>
+</ul>
+<p>Inlägget blir kvar efter att det skickats och visar vart (↪ Tavla 1), så du ser vad som redan är sorterat. Inkorgen sparas i projektet.</p>
+
+<h2 id="formler">Formler (LaTeX)</h2>
+<p>Du kan skriva och klistra in matematik utan att behöva något LaTeX-dokument.</p>
+<h3 id="bild-latex">Bild till LaTeX</h3>
+<p><i>Redigera → Bild till LaTeX…</i> (<kbd>Ctrl</kbd>+<kbd>Skift</kbd>+<kbd>L</kbd>) läser av en bild på en formel och ger dig koden.</p>
+<ol>
+  <li>Klistra in en bild (<kbd>Ctrl</kbd>+<kbd>V</kbd>, t.ex. efter <kbd>Win</kbd>+<kbd>Skift</kbd>+<kbd>S</kbd>), välj <span class="btn">Ta skärmklipp</span> och dra över formeln, eller <span class="btn">Öppna bildfil…</span>.</li>
+  <li>Koden dyker upp i rutan med en ritad förhandsvisning under. <b>Kontrollera alltid mot bilden</b> – avläsningen kan göra små fel och rättas för hand.</li>
+  <li><span class="btn">Kopiera LaTeX</span>, eller <span class="btn">Använd som formel…</span> som öppnar vanliga formeldialogen i den aktiva texten eller anslagstavlan med koden ifylld.</li>
+</ol>
+<ul>
+  <li><b>Första gången:</b> funktionen använder pix2tex, som körs lokalt i din Python-installation (utanför programmet, så att exe-filen inte blir enorm). Om det saknas erbjuder dialogen <span class="btn">Installera pix2tex…</span> (pip, ca 1–2 GB inklusive PyTorch). Första avläsningen hämtar dessutom en modell på ca 100 MB. Därefter fungerar allt offline.</li>
+  <li>Avläsningen tar några sekunder. Skriftliga formler och handskrift läses sämre än tryckta.</li>
+</ul>
+<h3>Från Wikipedia och andra källor</h3>
+<p>Kopierar du en formel från Wikipedia får du ofta text som <code>{\displaystyle E=mc^{2}}</code>. Klistra in den i ett textdokument eller en inkorgsruta så känns den igen och blir en ekvation. Det fungerar också med <code>$…$</code> (i löpande text), <code>$$…$$</code> (fristående), <code>\(…\)</code> och <code>\[…\]</code>.</p>
+<h3>Två sorters resultat</h3>
+<ul>
+  <li><b>Enkelt</b> blir vanlig text med riktiga index och grekiska tecken: <code>M_1</code> → M₁, <code>x^2</code> → x², <code>\alpha \leq \infty</code> → α ≤ ∞. Det går att markera, söka i och tagga.</li>
+  <li><b>Avancerat</b> (bråk, summor, integraler, gränsvärden, rötter) ritas som en <b>bild</b> av formeln. Bildens LaTeX-källa sparas, så du kan ändra den senare.</li>
+</ul>
+<h3>Skriv och redigera formler</h3>
+<ul>
+  <li><b>Textdokument:</b> <kbd>Ctrl</kbd>+<kbd>M</kbd> (eller högerklick → <i>Infoga formel…</i>) öppnar en dialog med live-förhandsvisning. Markerad text som <code>M_1</code> kan du göra om med <i>Gör markeringen till formel</i>. <b>Dubbelklicka</b> på en formel för att redigera den.</li>
+  <li><b>Anslagstavlan:</b> högerklick → <i>Ny formel här…</i> skapar ett formelkort, och <i>Redigera formel…</i> ändrar det. En lapp som innehåller LaTeX kan få formlerna ritade som bilder med <i>Rita formlerna i lappen som bilder</i>.</li>
+  <li><b>Inkorgen:</b> formler ritas direkt i inlägget och följer med när du skickar det vidare.</li>
+</ul>
+<div class="box note"><b class="t">Begränsningar</b>
+Matriser och radlinjerade miljöer (<code>pmatrix</code>, <code>align</code>) stöds inte, och dialogen säger då till. Komplicerade formler är bilder – de går inte att markera som text. Formelritningen kräver att Python-paketet <i>matplotlib</i> finns med i programmet.</div>
+
+<h2 id="organisera">Organisera projektet</h2>
+<h3>Egna kategorier</h3>
+<p>Skapa kategorier med <span class="btn">+ Kategori</span> och dra dokument, tavlor och PDF:er dit i projektträdet. Ett dokument kan ligga i <b>flera kategorier</b> samtidigt. Standardgrupperna (<i>Textdokument</i>, <i>Anslagstavlor</i>, <i>PDF-dokument</i>) visar alltid <i>allt</i> av sin sort, även sådant som ligger i en kategori. Högerklicka på en kategori för att byta namn eller ta bort den – innehållet behålls.</p>
+<h3>Underkategorier</h3>
+<ul>
+  <li><b>Skapa:</b> högerklicka på en kategori → <i>Ny underkategori…</i>. Du kan bygga flera nivåer.</li>
+  <li><b>Dra och släpp:</b> dra en kategori <i>på</i> en annan så blir den en underkategori. Dra den till tom yta i trädet så blir den en huvudkategori igen. Dra du ett dokument till en underkategori hamnar det i just den.</li>
+  <li><b>Flytta med menyn:</b> högerklicka → <i>Flytta kategorin till</i> och välj ny överkategori, eller <i>Översta nivån</i>. En kategori kan inte flyttas in i sig själv eller en av sina egna underkategorier.</li>
+  <li><b>Ta bort:</b> tar du bort en kategori flyttas dess underkategorier upp en nivå, och dokumenten finns kvar.</li>
+</ul>
+<h3>Stänga och ta bort</h3>
+<ul>
+  <li><b>Stäng fliken</b> (kryss eller högerklick → <i>Stäng fliken</i>): innehållet finns kvar i trädet.</li>
+  <li><b>Ta bort permanent:</b> högerklick i trädet → <i>Ta bort permanent…</i> (eller <kbd>Delete</kbd>), med bekräftelse.</li>
+  <li><b>Ångra:</b> <kbd>Ctrl</kbd>+<kbd>Skift</kbd>+<kbd>T</kbd> (<span class="menu">Redigera → Återställ stängd flik</span>) tar tillbaka en flik du tagit bort, med allt innehåll.</li>
+</ul>
+
+<h2 id="spara">Spara och återställa</h2>
+<ul>
+  <li><b>Spara:</b> <kbd>Ctrl</kbd>+<kbd>S</kbd>. <i>Spara projekt som…</i> (<kbd>Ctrl</kbd>+<kbd>Skift</kbd>+<kbd>S</kbd>) gör en ny fil. Sparandet sker säkert via en temporär fil, så en krasch mitt i kan inte förstöra din befintliga fil.</li>
+  <li><b>Autospar:</b> programmet sparar löpande en återställningskopia i bakgrunden – bara när något har ändrats, och den tar liten plats. Efter en krasch eller ett oväntat avslut erbjuds du att öppna den nästa gång du startar.</li>
+  <li><b>Felsäkert:</b> om något oväntat går fel fortsätter programmet köra, autosparar och visar en ruta med detaljer. Felen loggas i <code>~/.completewriterpro/error.log</code>.</li>
+  <li><b>Flytta enkelt:</b> allt ligger i <code>.cwproj</code>-filen. Kopiera den till en annan dator så följer allt med.</li>
+</ul>
+
+<h2 id="export">Exportera</h2>
+<p><span class="menu">Arkiv → Exportera manus…</span> (<kbd>Ctrl</kbd>+<kbd>E</kbd>) skriver dina texter till <b>Word (.docx)</b>, <b>OpenDocument (.odt)</b>, <b>PDF</b>, <b>Markdown</b>, <b>HTML</b> eller ren text. En enskild text sparar du med <i>Spara aktiv text separat…</i>, och en tavla kan exporteras och laddas för sig (<i>Exportera aktiv tavla separat…</i> och <i>Ladda tavla i aktiv flik…</i>).</p>
+
+<h2 id="genvagar">Kortkommandon</h2>
+<table>
+  <tr><th>Genväg</th><th>Gör</th></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>N</kbd> / <kbd>O</kbd> / <kbd>S</kbd></td><td>Nytt, öppna, spara projekt</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Skift</kbd>+<kbd>S</kbd></td><td>Spara projekt som…</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>E</kbd></td><td>Exportera manus</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Sök i hela projektet</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>H</kbd></td><td>Sök och ersätt i aktiv text</td></tr>
+  <tr><td><kbd>F11</kbd> / <kbd>Ctrl</kbd>+<kbd>\</kbd></td><td>Fokusläge (dölj allt utom arbetsytan)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Tab</kbd> / <kbd>Ctrl</kbd>+<kbd>Skift</kbd>+<kbd>Tab</kbd></td><td>Nästa / föregående flik</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Skift</kbd>+<kbd>I</kbd></td><td>Visa/dölj inkorgen</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Skift</kbd>+<kbd>T</kbd></td><td>Återställ borttagen flik</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>M</kbd></td><td>Infoga formel (i textdokument)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>G</kbd></td><td>Gå till sida (i PDF)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Skift</kbd>+<kbd>Z</kbd></td><td>Ångra / gör om (på tavlan)</td></tr>
+  <tr><td><kbd>Alt</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd></td><td>Flytta lapp fram/bak (tavlan)</td></tr>
+  <tr><td><kbd>Alt</kbd>+<kbd>Skift</kbd>+<kbd>↑</kbd> / <kbd>↓</kbd></td><td>Flytta överst/underst (tavlan)</td></tr>
+  <tr><td><kbd>Delete</kbd></td><td>Ta bort permanent (markerat i projektträdet)</td></tr>
+  <tr><td><kbd>Enter</kbd> / <kbd>Skift</kbd>+<kbd>Enter</kbd></td><td>Lägg i inkorgen / ny rad i inkorgen</td></tr>
+</table>
+
+<h2 id="tips">Tips och felsökning</h2>
+<ul>
+  <li><b>Ett arbetsflöde som fungerar:</b> läs en PDF och tagga det viktiga → skicka in lösa tankar i inkorgen → sortera dem till en tavla → skriv i textdokumentet med Taggöversikten bredvid.</li>
+  <li><b>Ingen formel syns?</b> Då saknas matplotlib i programmet, eller så är formeln en matris eller en miljö som inte stöds.</li>
+  <li><b>Stavningskontroll fungerar inte?</b> Den kräver <i>pyenchant</i> och en svensk hunspell-ordlista.</li>
+  <li><b>Uppläsningen saknar svensk röst?</b> Installera en under <i>Inställningar → Tid och språk → Tal</i> i Windows och starta om programmet.</li>
+  <li><b>Menyn dyker inte upp på tidslinjen?</b> Högerklicka på linjen eller en tick, eller markera tidslinjen först och högerklicka var som helst på den.</li>
+  <li><b>OCR fungerar inte?</b> Tesseract måste vara installerat på datorn.</li>
+  <li><b>Projektet öppnas inte vid dubbelklick?</b> Kontrollera att <code>.cwproj</code> är kopplat till programmet (se <a href="#komma-igang">Komma igång</a>).</li>
+  <li><b>Programmet verkar ha slutat?</b> Starta om det – du får frågan om att återställa den senaste autosparningen.</li>
+</ul>
+
+<footer>CompleteWriterPro – tutorial, uppdaterad 22 december 2026. Genvägar och menynamn kan skilja något mellan versioner.</footer>
+
+</main>
+</div>
+</body>
+</html>
